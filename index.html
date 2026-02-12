@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Bandhul 🧸</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+
+<style>
+*{
+  box-sizing:border-box;
+}
+
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: radial-gradient(circle,#fff5f7 0%,#ffcbd5 100%);
+  font-family:'Dancing Script',cursive;
+  overflow:hidden;
+}
+
+/* Floating background */
+.float{
+  position:absolute;
+  opacity:0.12;
+  animation:floatUp linear infinite;
+  pointer-events:none;
+}
+
+@keyframes floatUp{
+  from{transform:translateY(100vh);}
+  to{transform:translateY(-10vh);}
+}
+
+/* Card */
+.card{
+  width:92vw;
+  max-width:380px;
+  height:auto;
+  max-height:95vh;
+  aspect-ratio:380/620;
+  background:white;
+  border-radius:30px;
+  box-shadow:0 20px 60px rgba(255,77,136,0.25);
+  padding:28px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:space-between;
+  text-align:center;
+  position:relative;
+  z-index:5;
+}
+
+/* Page 1 Center */
+.stage1-center{
+  justify-content:center !important;
+}
+
+.stage1-center .teddy-wrap{
+  display:none;
+}
+
+.stage1-center .message{
+  margin-bottom:30px;
+}
+
+/* Teddy container */
+.teddy-wrap{
+  height:260px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+#teddy{
+  width:230px;
+  max-width:100%;
+  transition:.5s ease;
+}
+
+/* Arms */
+.arm{
+  transition:transform .6s ease;
+}
+
+.arm-left{
+  transform-origin:70px 130px;
+  transform:rotate(-20deg);
+}
+
+.arm-right{
+  transform-origin:130px 130px;
+  transform:rotate(20deg);
+}
+
+.hug .arm-left{
+  transform:rotate(35deg);
+}
+
+.hug .arm-right{
+  transform:rotate(-35deg);
+}
+
+/* Eyes */
+.eye-open{
+  opacity:0;
+  transition:.3s;
+}
+
+.awake .eye-open{
+  opacity:1;
+}
+
+.awake .eye-closed{
+  opacity:0;
+}
+
+/* Message */
+.message{
+  font-size:20px;
+  color:#c2185b;
+  line-height:1.5;
+  min-height:110px;
+}
+
+/* Button */
+button{
+  background:#ff4d88;
+  color:white;
+  border:none;
+  padding:12px 26px;
+  border-radius:30px;
+  font-size:17px;
+  cursor:pointer;
+  transition:.2s;
+}
+
+button:hover{
+  transform:scale(1.05);
+}
+
+/* Mobile fine-tuning */
+@media(max-width:480px){
+
+  .card{
+    padding:20px;
+  }
+
+  .message{
+    font-size:18px;
+  }
+
+  button{
+    font-size:15px;
+    padding:10px 20px;
+  }
+
+  #teddy{
+    width:200px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<script>
+for(let i=0;i<20;i++){
+  const el=document.createElement("div");
+  el.className="float";
+  el.innerText=Math.random()>0.5?"💖":"🤗";
+  el.style.left=Math.random()*100+"vw";
+  el.style.fontSize=(18+Math.random()*14)+"px";
+  el.style.animationDuration=(10+Math.random()*8)+"s";
+  document.body.appendChild(el);
+}
+</script>
+
+<div class="card stage1-center">
+
+  <div class="teddy-wrap">
+    <svg id="teddy" viewBox="0 0 200 250">
+
+      <circle cx="100" cy="175" r="60" fill="#b5835a"/>
+      <circle cx="100" cy="185" r="32" fill="#f3d5b5"/>
+
+      <g class="arm arm-left">
+        <circle cx="55" cy="135" r="30" fill="#b5835a"/>
+        <circle cx="55" cy="150" r="12" fill="#f3d5b5"/>
+      </g>
+
+      <g class="arm arm-right">
+        <circle cx="145" cy="135" r="30" fill="#b5835a"/>
+        <circle cx="145" cy="150" r="12" fill="#f3d5b5"/>
+      </g>
+
+      <circle cx="70" cy="225" r="25" fill="#b5835a"/>
+      <circle cx="130" cy="225" r="25" fill="#b5835a"/>
+      <circle cx="70" cy="225" r="12" fill="#f3d5b5"/>
+      <circle cx="130" cy="225" r="12" fill="#f3d5b5"/>
+
+      <circle cx="100" cy="85" r="50" fill="#b5835a"/>
+
+      <circle cx="60" cy="45" r="20" fill="#b5835a"/>
+      <circle cx="140" cy="45" r="20" fill="#b5835a"/>
+      <circle cx="60" cy="45" r="10" fill="#f3d5b5"/>
+      <circle cx="140" cy="45" r="10" fill="#f3d5b5"/>
+
+      <g class="eye-closed">
+        <path d="M75 90 Q85 95 95 90" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M105 90 Q115 95 125 90" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </g>
+
+      <g class="eye-open">
+        <circle cx="80" cy="90" r="8" fill="white"/>
+        <circle cx="120" cy="90" r="8" fill="white"/>
+        <circle cx="80" cy="90" r="4" fill="#111"/>
+        <circle cx="120" cy="90" r="4" fill="#111"/>
+      </g>
+
+      <ellipse cx="100" cy="105" rx="8" ry="6" fill="#111"/>
+
+    </svg>
+  </div>
+
+  <div class="message" id="msg">
+    Hey cutie 🤍<br><br>
+    Since I am not there to hold you today,<br>
+    I built this little friend to stand in for me 🧸💗
+  </div>
+
+  <button id="btn" onclick="next()">Meet Your Teddy 🤭</button>
+
+</div>
+
+<script>
+
+let stage=1;
+const teddy=document.getElementById("teddy");
+const msg=document.getElementById("msg");
+const btn=document.getElementById("btn");
+const card=document.querySelector(".card");
+
+function next(){
+  if(stage===1){
+    card.classList.remove("stage1-center");
+    msg.innerHTML="He’s sleeping 😴<br><br>Tap him gently to wake him up 🤍";
+    btn.style.display="none";
+    stage=2;
+  }
+}
+
+teddy.addEventListener("click",()=>{
+  if(stage===2){
+    teddy.classList.add("awake");
+    msg.innerHTML="He was waiting for your touch... 🧸💭<br><br>Just like me, he only really wakes up<br>when you're around. You're his whole world 🤍";
+    btn.innerText="Hug Me 🤗";
+    btn.style.display="inline-block";
+    stage=3;
+  }
+});
+
+btn.addEventListener("click",()=>{
+  if(stage===3){
+    teddy.classList.add("hug");
+    msg.innerHTML="Happy Teddy Day, my love 🧸💗<br><br>I hope you always feel my arms around you,<br>even when we're miles apart. You are my home, Bandhul💗";
+    btn.style.display="none";
+  }
+});
+
+</script>
+
+</body>
+</html>
